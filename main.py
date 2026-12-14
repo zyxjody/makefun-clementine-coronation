@@ -20,6 +20,10 @@ def load_entry(source):
         raise ValueError("entry.txt must hold 1 to 140 characters of text")
     if "\n" in entry.strip():
         raise ValueError("entry.txt must hold one line")
+    if entry != entry.strip():
+        # Leading or trailing whitespace would pad the judged text and
+        # waste characters against the 140-character gate.
+        raise ValueError("entry.txt must not pad the line with whitespace")
     return entry
 
 
